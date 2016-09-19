@@ -36,7 +36,6 @@ This is the config that I been using for some years:
 versionberg {
     major 1
     minor 0
-    patch 10
     nameTemplate '${major}.${minor}.${commitCount}.${commitSha}'
     codeTemplate '(((${major} * 100) + ${minor}) * 100) * 100000 + ${build}'
 }
