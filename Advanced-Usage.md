@@ -1,3 +1,13 @@
+# Custom git repo
+By default the plugin will try to find the git repo in the root project directory. But you can change it to any git repo that you want by setting `gitDir`:
+```
+versionberg {
+    major 1
+    minor 0
+    gitDir "path/to/git/repo/.git"
+}
+```
+
 # Template variables
 You can use your own version code, version name format with `Versionberg`. Available variables are:
 * **major**: increase this version when you make incompatible API changes
