@@ -16,8 +16,10 @@ You can use your own version code, version name format with `Versionberg`. Avail
 * **build**: an increasement integer to identify the build. Versionberg uses commit count of the current branch for this variable
 * **commitCount**: commit count of the current branch
 * **commitSha**: SHA of the latest commit
+* **today**: today in `yyyyMMdd` format, e.g 20180131 (will be released in `v1.0.2`)
 
 ## Example
+
 ```groovy
 versionberg {
     // Increase when you make incompatible API changes (default value is 0)
@@ -33,12 +35,14 @@ versionberg {
     // build 2
 
     // Default version name template is '${major}.${minor}.${patch}.${build}'
-    nameTemplate '${major}.${minor}-SNAPSHOT'
+    nameTemplate '${major}.${minor}.${new Date().format("ddMMyyyy")}-SNAPSHOT'
     
     // Default version code template is '${build}'
     codeTemplate '(((${major} * 100) + ${minor}) * 100) * 100000 + ${build}'
 }
 ```
+
+You can put date into the template, i.e `${new Date().format("ddMMyyyy")}`, see more at [SimpleDateFormat](https://docs.oracle.com/javase/7/docs/api/java/text/SimpleDateFormat.html).
 
 ## My config
 This is the config that I been using for some years:
